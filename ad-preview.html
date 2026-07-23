@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Mastery — Trung Tâm Tài Liệu Quảng Cáo Test Thị Trường</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0c10;
+            --card-bg: rgba(22, 27, 34, 0.75);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-green: #10b981;
+            --accent-green-glow: rgba(16, 185, 129, 0.3);
+            --accent-cyan: #06b6d4;
+            --text-main: #f3f4f6;
+            --text-sub: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 40px 0 25px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: var(--text-sub);
+            font-size: 1.05rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Navigation Tabs */
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-sub);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-green);
+            color: #000;
+            border-color: var(--accent-green);
+            font-weight: 700;
+            box-shadow: 0 0 20px var(--accent-green-glow);
+        }
+
+        /* Tab Contents */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Components */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .btn-copy {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-copy:hover {
+            background: var(--accent-green);
+            color: #000;
+        }
+
+        /* Storyboard Table */
+        .storyboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .storyboard-table th, .storyboard-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            vertical-align: top;
+            font-size: 0.92rem;
+        }
+
+        .storyboard-table th {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--accent-cyan);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .time-cell {
+            font-family: monospace;
+            font-weight: 700;
+            color: var(--accent-green);
+            white-space: nowrap;
+        }
+
+        /* Ad Copy Text Format */
+        .ad-copy-body {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            white-space: pre-wrap;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #e5e7eb;
+            line-height: 1.7;
+        }
+
+        /* Banners Display Grid */
+        .banners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .banner-box {
+            text-align: center;
+        }
+
+        .banner-img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-top: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .banner-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Toast notification */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-green);
+            color: #000;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 1000;
+            animation: popUp 0.3s ease;
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Metric Grid */
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin-top: 5px;
+        }
+
+        .metric-lbl {
+            color: var(--text-sub);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">Habit Mastery — Ads Hub</span>
+        <h1>Bộ Tài Liệu Quảng Cáo Test Thị Trường</h1>
+        <p class="subtitle">Tổng hợp Kịch bản Video, Mẫu Ad Copy chuẩn chuyển đổi, Banner thị giác và Kế hoạch Target sẵn sàng cho đợt test đầu tiên.</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('tab-video')">🎬 Kịch Bản Video Ads (3 Mẫu)</button>
+        <button class="tab-btn" onclick="switchTab('tab-copy')">✍️ Bài Viết Ads Copy (3 Mẫu)</button>
+        <button class="tab-btn" onclick="switchTab('tab-banners')">🖼️ Banner & Hình Ảnh Ads</button>
+        <button class="tab-btn" onclick="switchTab('tab-guide')">⚙️ Hướng Dẫn Target & Budget</button>
+    </div>
+
+    <!-- TAB 1: KỊCH BẢN VIDEO ADS -->
+    <div id="tab-video" class="tab-content active">
+        
+        <!-- Video 1 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Video 1: Kỷ Luật & Chuỗi Streak (Problem - Solution)</span>
+                    <span class="tag">Thời lượng: 25s</span>
+                    <span class="tag">Tỷ lệ: 9:16 (TikTok / Reels)</span>
+                </div>
+                <button class="btn-copy" onclick="copyText('script-v1')">📋 Copy Kịch Bản</button>
+            </div>
+            <p style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 15px;">
+                💡 <strong>Mục tiêu:</strong> Đánh trúng nỗi đau bỏ dở mục tiêu của người trẻ, giải quyết bằng tính năng Streak & Gamification.
+            </p>
+            <div id="script-v1">
+                <table class="storyboard-table">
+                    <thead>
+                        <tr>
+                            <th>Thời gian</th>
+                            <th>Khung hình (Visual)</th>
+                            <th>Lời thoại (Voiceover)</th>
+                            <th>Chữ chèn màn hình & SFX</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">00:00 - 00:03</td>
+                            <td>Quay màn hình checklist bằng giấy bị gạch bôi xóa ngoằn ngoèo hoặc cuốn sổ cũ bỏ dở.</td>
+                            <td>"Tự hứa năm nay sẽ đọc sách, tập gym... nhưng được 3 ngày là bỏ?"</td>
+                            <td><strong style="color: #ef4444;">NĂM NÀO CŨNG BỎ DỞ?</strong><br><em>SFX: Tiếng thở dài / Âm thanh thất bại</em></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">00:04 - 00:09</td>
+                            <td>Cảnh một người gục đầu bên bàn làm việc, thất vọng. Chuyển cảnh sang icon 🧠.</td>
+                            <td>"Không phải bạn lười đâu! Mà vì não bộ chưa được kích thích cảm giác 'nghiện' duy trì."</td>
+                            <td><strong>LÝ DO THỰC SỰ...</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">00:10 - 00:18</td>
+                            <td>Quay thao tác mở app <strong>Habit Mastery</strong>. Ngón tay bấm tick thói quen ➔ Chuỗi Streak 🔥 15 ngày nổ hiệu ứng ➔ Màn hình Heatmap sáng rực xanh lá.</td>
+                            <td>"Thử ngay Habit Mastery. Biến việc luyện thói quen thành một tựa game. Nhìn chuỗi Streak tăng mỗi ngày cực kỳ nghiện!"</td>
+                            <td><strong style="color: var(--accent-green);">🔥 CHUỖI STREAK 15 NGÀY!</strong><br><em style="color: var(--accent-cyan);">SFX: Tiếng "Ting!" tiền xu nổ đã tai</em></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">00:19 - 00:25</td>
+                            <td>Màn hình hiển thị nút <strong>"Dùng thử 14 ngày miễn phí"</strong> + giao diện Dark mode sang trọng.</td>
+                            <td>"Xây dựng phiên bản tốt nhất của bạn ngay hôm nay. Bấm vào link bên dưới để trải nghiệm miễn phí 14 ngày!"</td>
+                            <td><strong>👉 DÙNG THỬ 14 NGÀY MIỄN PHÍ!</strong><br><em>Mũi tên chỉ xuống link CTA</em></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Video 2: Satisfying UI & Dark Mode (Visual / ASMR Aesthetic)</span>
+                    <span class="tag">Thời lượng: 15s</span>
+                    <span class="tag">Tỷ lệ: 9:16</span>
+                </div>
+                <button class="btn-copy" onclick="copyText('script-v2')">📋 Copy Kịch Bản</button>
+            </div>
+            <p style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 15px;">
+                💡 <strong>Mục tiêu:</strong> Thu hút tệp thích sự tối giản, đẹp mắt, thẩm mỹ cao (Aesthetic & Satisfying UI).
+            </p>
+            <div id="script-v2">
+                <table class="storyboard-table">
+                    <thead>
+                        <tr>
+                            <th>Thời gian</th>
+                            <th>Khung hình (Visual)</th>
+                            <th>Lời thoại (Voiceover)</th>
+                            <th>Chữ chèn màn hình & SFX</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">00:00 - 00:04</td>
+                            <td>Cận cảnh ngón tay bấm tick 5 thói quen liên tiếp trên Habit Mastery. Mỗi lần tick là 1 màu xanh rực lên.</td>
+                            <td>"Cảm giác lấp đầy bảng thói quen mỗi ngày nó đã như thế nào?"</td>
+                            <td><strong style="color: var(--accent-green);">SATISFYING HABIT CHECK ✨</strong><br><em>SFX: 5 tiếng Pop/Ting giòn giã liên tiếp</em></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">00:05 - 00:10</td>
+                            <td>Lướt xem biểu đồ Heatmap cả năm xanh rực + Biểu đồ phân tích năng suất mượt mà.</td>
+                            <td>"Giao diện Dark Mode chuẩn thẩm mỹ, thống kê tiến trình trực quan giúp bạn làm chủ 100% thời gian."</td>
+                            <td><strong>HEATMAP XANH RỰC 🟢</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">00:11 - 00:15</td>
+                            <td>Logo Habit Mastery xuất hiện kèm CTA button.</td>
+                            <td>"Habit Mastery — Làm chủ thói quen. Bấm đăng ký dùng thử 14 ngày ngay!"</td>
+                            <td><strong>✦ HABIT MASTERY - TRY FREE</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TAB 2: BÀI VIẾT AD COPY -->
+    <div id="tab-copy" class="tab-content">
+        
+        <!-- Copy 1 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Mẫu 1: Bài Viết Dài (Facebook Ads — Góc Độ Tâm Lý & PAS)</span>
+                    <span class="tag">Góc độ: Nỗi đau bỏ dở</span>
+                </div>
+                <button class="btn-copy" onclick="copyText('copy-text-1')">📋 Copy Bài Viết</button>
+            </div>
+            <div class="ad-copy-body" id="copy-text-1">📌 TẠI SAO 90% MỤC TIÊU ĐẦU NĂM CỦA BẠN ĐỀU THẤT BẠI SAU THÁNG ĐẦU TIÊN?
+
+❌ Không phải do bạn thiếu quyết tâm.
+❌ Càng không phải do bạn không có thời gian.
+👉 Lý do thực sự là bạn THIẾU MỘT HỆ THỐNG THEO DÕI TRỰC QUAN để tạo động lực duy trì mỗi ngày.
+
+Khi bạn không thấy được sự tiến bộ của mình, não bộ sẽ rất nhanh chán nản và từ bỏ.
+
+🔥 Gặp gỡ Habit Mastery — Biến việc xây dựng thói quen dễ dàng & thú vị như chơi game:
+
+✅ Chuỗi Streak 🔥: Thách thức bản thân duy trì chuỗi ngày liên tục mà không đứt gãy.
+✅ Bảng màu Heatmap 🟢: Nhìn thấy tiến trình tích cực của bản thân trực quan theo từng ô màu.
+✅ Biểu đồ phân tích năng suất: Đánh giá chính xác hiệu suất và sự kiên trì theo tuần, tháng.
+✅ Giao diện Dark mode hiện đại: Tối giản, mượt mà, giúp bạn tập trung 100% vào mục tiêu.
+
+🎁 ĐẶC BIỆT: Trải nghiệm full tính năng MIỄN PHÍ 14 NGÀY ngay hôm nay!
+
+👉 Dùng thử ngay tại: [LINK_CỦA_ANH]
+(Đăng ký cực nhanh trong 30 giây - Không cần thẻ tín dụng)
+
+-------------------
+#HabitMastery #KyLuatBanThan #HabitTracker #ThayDoiBanThan #Productivity</div>
+        </div>
+
+        <!-- Copy 2 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Mẫu 2: Bài Viết Ngắn (Instagram / Story / Carousel Ads)</span>
+                    <span class="tag">Góc độ: Gamification</span>
+                </div>
+                <button class="btn-copy" onclick="copyText('copy-text-2')">📋 Copy Bài Viết</button>
+            </div>
+            <div class="ad-copy-body" id="copy-text-2">Biến việc dậy sớm, đọc sách, tập thể dục thành "TỰA GAME NGHIỆN NHẤT" 🎮🔥
+
+Bạn gặp khó khăn khi duy trì thói quen mới? 
+Với Habit Mastery, mỗi thói quen hoàn thành là một lần tích điểm, kéo dài chuỗi Streak và lấp đầy bảng Heatmap xanh rực!
+
+✨ Tính năng nổi bật:
+• Gamification tích điểm & lên cấp
+• Theo dõi chuỗi ngày Streak liên tục
+• Heatmap trực quan như GitHub
+• Phân tích năng suất chi tiết
+
+🎁 Trải nghiệm MIỄN PHÍ 14 NGÀY ngay hôm nay!
+👉 Click "Bắt đầu ngay" để dùng thử: [LINK_CỦA_ANH]</div>
+        </div>
+
+    </div>
+
+    <!-- TAB 3: BANNERS & ASSETS -->
+    <div id="tab-banners" class="tab-content">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Hình Ảnh & Banner Quảng Cáo Đã Khởi Tạo</span>
+                    <span class="tag">Định dạng: 1:1 & 9:16</span>
+                </div>
+            </div>
+            <div class="banners-grid">
+                <div class="banner-box">
+                    <p style="font-weight: 700; color: var(--accent-cyan); margin-bottom: 8px;">Banner 1:1 (Facebook / Instagram Feed)</p>
+                    <img src="ad-banner-1.png" alt="Ad Banner Square" class="banner-img">
+                    <p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 8px;">Tệp: <code>ad-banner-1.png</code></p>
+                </div>
+                <div class="banner-box">
+                    <p style="font-weight: 700; color: var(--accent-green); margin-bottom: 8px;">Banner 9:16 (TikTok / Reels / Story)</p>
+                    <img src="ad-banner-2.png" alt="Ad Banner Vertical" class="banner-img">
+                    <p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 8px;">Tệp: <code>ad-banner-2.png</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: HƯỚNG DẪN TARGET & SETUP -->
+    <div id="tab-guide" class="tab-content">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>Cấu Hình Chiến Dịch Test Quảng Cáo Khuyên Dùng</span>
+                </div>
+            </div>
+
+            <h3 style="color: var(--accent-cyan); margin-bottom: 12px;">1. Thiết Lập Nhóm Đối Tượng (Target Audience)</h3>
+            <ul style="margin-left: 20px; color: #d1d5db; font-size: 0.95rem; line-height: 1.8;">
+                <li><strong>Độ tuổi:</strong> 18 – 34 tuổi (Tập trung nhóm Sinh viên chuẩn bị đi làm & Dân văn phòng).</li>
+                <li><strong>Vị trí:</strong> Việt Nam (Các thành phố lớn: Hà Nội, TP.HCM, Đà Nẵng).</li>
+                <li><strong>Sở thích chính (Interests):</strong> 
+                    <span style="color: var(--accent-green); font-weight: 600;">Personal development (Phát triển bản thân), Self-improvement, Productivity (Năng suất làm việc), Reading (Đọc sách), Fitness, Notion, English learning.</span>
+                </li>
+            </ul>
+
+            <h3 style="color: var(--accent-cyan); margin-top: 25px; margin-bottom: 12px;">2. Ngân Sách & Thời Gian Test</h3>
+            <ul style="margin-left: 20px; color: #d1d5db; font-size: 0.95rem; line-height: 1.8;">
+                <li><strong>Ngân sách ban đầu:</strong> 200.000đ - 300.000đ / ngày.</li>
+                <li><strong>Thời gian chạy test:</strong> 3 đến 5 ngày liên tục (Để thuật toán tối ưu học xong).</li>
+                <li><strong>Phân bổ bài viết:</strong> Chạy cùng lúc 2 nhóm: 1 nhóm dùng Video 1, 1 nhóm dùng Bài viết Copy 1 + Carousel ảnh.</li>
+            </ul>
+
+            <h3 style="color: var(--accent-cyan); margin-top: 25px; margin-bottom: 12px;">3. Thước Đo Đánh Giá Mục Tiêu (Metrics Benchmark)</h3>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-lbl">CTR (Click Rate)</div>
+                    <div class="metric-val">> 2.0%</div>
+                    <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 4px;">Nội dung thu hút</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-lbl">CPC (Giá mỗi Click)</div>
+                    <div class="metric-val">1.5k - 3.5k</div>
+                    <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 4px;">Chi phí click vào web</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-lbl">Tỷ Lệ Đăng Ký (CR)</div>
+                    <div class="metric-val">> 12%</div>
+                    <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 4px;">Tỷ lệ từ Web ➔ Đăng ký</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="toast">Đã copy vào bộ nhớ tạm! 🚀</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+        event.currentTarget.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+    }
+
+    function copyText(elementId) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            showToast();
+        });
+    }
+
+    function showToast() {
+        const toast = document.getElementById('toast');
+        toast.style.display = 'block';
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 2500);
+    }
+</script>
+</body>
+</html>
