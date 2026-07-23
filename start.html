@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lựa chọn phương thức sử dụng — Habit Mastery</title>
+    <meta name="description" content="Hướng dẫn 3 cách cài đặt và sử dụng ứng dụng Habit Mastery trên Web, Máy tính Windows và Điện thoại iOS/Android.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="icon" href="../icon-192.png">
+    <style>
+        :root {
+            --bg-dark: #111115;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.07);
+            --border-card: rgba(255, 255, 255, 0.09);
+            --border-highlight: rgba(255, 255, 255, 0.2);
+            --accent-green: #10B981;
+            --accent-green-glow: rgba(16, 185, 129, 0.2);
+            --accent-blue: #3B82F6;
+            --accent-blue-glow: rgba(59, 130, 246, 0.2);
+            --accent-purple: #8B5CF6;
+            --accent-purple-glow: rgba(139, 92, 246, 0.2);
+            --text-main: #F3F4F6;
+            --text-muted: #A1A1AA;
+            --text-heading: #FFFFFF;
+            --font-main: 'Be Vietnam Pro', sans-serif;
+            --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 50%),
+                linear-gradient(180deg, #111115 0%, #16161c 50%, #0e0e11 100%);
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 40px;
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-heading);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .brand-icon {
+            color: var(--accent-green);
+            font-size: 1.4rem;
+            filter: drop-shadow(0 0 8px var(--accent-green));
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-card);
+            border-radius: 30px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: var(--text-heading);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(-3px);
+        }
+
+        /* MAIN CONTENT CONTAINER */
+        .container {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 24px 80px 24px;
+            flex: 1;
+        }
+
+        .hero-title-group {
+            text-align: center;
+            max-width: 800px;
+            margin: 20px auto 50px auto;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            color: var(--accent-green);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            line-height: 1.25;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #FFFFFF 30%, #9CA3AF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* OPTIONS GRID */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        .option-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-card);
+            border-radius: 24px;
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+            overflow: hidden;
+        }
+
+        .spotlight-glow {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: inherit;
+            background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.1), transparent 75%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 1;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: transparent;
+            transition: background 0.3s ease;
+            z-index: 2;
+        }
+
+        .option-card.card-web::before { background: linear-gradient(90deg, #10B981, #34D399); }
+        .option-card.card-win::before { background: linear-gradient(90deg, #3B82F6, #60A5FA); }
+        .option-card.card-mobile::before { background: linear-gradient(90deg, #8B5CF6, #A78BFA); }
+
+        .option-card:hover {
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .option-card.card-web:hover { box-shadow: var(--shadow-card), 0 12px 30px var(--accent-green-glow); }
+        .option-card.card-win:hover { box-shadow: var(--shadow-card), 0 12px 30px var(--accent-blue-glow); }
+        .option-card.card-mobile:hover { box-shadow: var(--shadow-card), 0 12px 30px var(--accent-purple-glow); }
+
+        .card-badge {
+            align-self: flex-start;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+
+        .badge-green { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-blue { background: rgba(59, 130, 246, 0.15); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .badge-purple { background: rgba(139, 92, 246, 0.15); color: #C084FC; border: 1px solid rgba(139, 92, 246, 0.3); }
+
+        .card-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+        }
+
+        .icon-web { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+        .icon-win { background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); }
+        .icon-mobile { background: rgba(139, 92, 246, 0.1); color: var(--accent-purple); }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 28px;
+            flex: 1;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #D1D5DB;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .feature-item .check {
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .check-green { color: var(--accent-green); }
+        .check-blue { color: var(--accent-blue); }
+        .check-purple { color: var(--accent-purple); }
+
+        /* BUTTONS */
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+        .btn-green:hover {
+            background: linear-gradient(135deg, #34D399, #10B981);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        }
+        .btn-blue:hover {
+            background: linear-gradient(135deg, #60A5FA, #3B82F6);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+        }
+        .btn-purple:hover {
+            background: linear-gradient(135deg, #A78BFA, #8B5CF6);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* MOBILE GUIDANCE EXPANDED SECTION */
+        .guidance-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-card);
+            border-radius: 24px;
+            padding: 36px;
+            margin-top: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .guidance-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-card);
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-heading);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.35s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .step-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .step-box:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .step-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            color: #FFF;
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .step-desc {
+            font-size: 0.95rem;
+            color: #D1D5DB;
+            line-height: 1.65;
+        }
+
+        .step-desc strong {
+            color: #FFFFFF;
+        }
+
+        .step-desc ul {
+            margin-top: 8px;
+            padding-left: 20px;
+        }
+
+        .step-desc li {
+            margin-bottom: 4px;
+        }
+
+        /* SMART SCREEN HINT */
+        .smartscreen-box {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 14px;
+            color: #FBBF24;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .steps-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                padding: 16px 20px;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .steps-list {
+                grid-template-columns: 1fr;
+            }
+            .guidance-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">✦</span>
+            <span>Habit Mastery</span>
+        </a>
+        <a href="index.html" class="back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            Quay lại trang chủ
+        </a>
+    </header>
+
+    <!-- CONTAINER -->
+    <div class="container">
+
+        <!-- TITLE GROUP -->
+        <div class="hero-title-group">
+            <span class="tag-pill">🎯 Chọn phương thức trải nghiệm</span>
+            <h1 class="hero-title">Sẵn sàng nâng tầm thói quen của bạn</h1>
+            <p class="hero-sub">Lựa chọn 1 trong 3 phương thức bên dưới để bắt đầu sử dụng Habit Mastery ngay lập tức trên thiết bị của bạn.</p>
+        </div>
+
+        <!-- 3 OPTIONS GRID -->
+        <div class="options-grid">
+
+            <!-- OPTION 1: WEB BROWSER -->
+            <div class="option-card card-web">
+                <div>
+                    <span class="card-badge badge-green">🚀 Nhanh nhất — Không cần cài đặt</span>
+                    <div class="card-icon-wrap icon-web">🌐</div>
+                    <h2 class="card-title">Dùng Trực Tiếp Trên Web</h2>
+                    <p class="card-desc">Chạy trực tiếp trên trình duyệt Chrome, Edge, Safari, Firefox. Không tốn dung lượng ổ cứng, đồng bộ đám mây tức thì.</p>
+                    
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="check check-green">✓</span>
+                            <span>Truy cập tức thì mọi lúc mọi nơi</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="check check-green">✓</span>
+                            <span>Tự động cập nhật phiên bản mới nhất</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="check check-green">✓</span>
+                            <span>Hoàn toàn miễn phí 14 ngày Premium</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="../auth.html" target="_blank" class="btn-action btn-green">
+                    <span>Mở Web App Ngay</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+            </div>
+
+            <!-- OPTION 2: WINDOWS APP -->
+            <div class="option-card card-win">
+                <div>
+                    <span class="card-badge badge-blue">💻 Máy tính Windows (.exe)</span>
+                    <div class="card-icon-wrap icon-win">🖥️</div>
+                    <h2 class="card-title">Dùng Ứng Dụng Windows</h2>
+                    <p class="card-desc">Bản cài đặt ứng dụng desktop độc lập cho Windows 10/11. Hoạt động mượt mà, hỗ trợ khay hệ thống & phím tắt.</p>
+                    
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="check check-blue">✓</span>
+                            <span>Chạy độc lập, không cần mở trình duyệt</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="check check-blue">✓</span>
+                            <span>Chạy ngầm ở Khay hệ thống (System Tray)</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="check check-blue">✓</span>
+                            <span>Tích hợp bộ gõ tiếng Việt mượt mà</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <a href="HabitMastery-Setup-1.0.0.exe" download="HabitMastery-Setup-1.0.0.exe" class="btn-action btn-blue" id="btnDownloadWin">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Tải Bản Windows (.exe) (~82MB)</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- OPTION 3: MOBILE PWA -->
+            <div class="option-card card-mobile">
+                <div>
+                    <span class="card-badge badge-purple">📱 iOS / Android (PWA)</span>
+                    <div class="card-icon-wrap icon-mobile">📲</div>
+                    <h2 class="card-title">Dùng Trên Điện Thoại</h2>
+                    <p class="card-desc">Cài đặt ứng dụng trực tiếp lên Màn hình chính (Home Screen) iPhone/Android mà không cần qua App Store.</p>
+                    
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="check check-purple">✓</span>
+                            <span>Hiển thị full-screen như app ứng dụng thật</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="check check-purple">✓</span>
+                            <span>Mở nhanh ngay từ biểu tượng màn hình chính</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="check check-purple">✓</span>
+                            <span>Đồng bộ 100% dữ liệu với máy tính & web</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#guideSection" class="btn-action btn-purple" onclick="switchToMobileGuide()">
+                    <span>Xem Hướng Dẫn Cài App</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- HƯỚNG DẪN CHI TIẾT CÀI ĐẶT CHO MOBILE & WINDOWS -->
+        <div class="guidance-section" id="guideSection">
+            <div class="guidance-title">
+                <span>📱</span> Hướng Dẫn Cài Đặt Điện Thoại & Máy Tính
+            </div>
+
+            <!-- TABS HEADER -->
+            <div class="tabs-header">
+                <button class="tab-btn active" id="tabIosBtn" onclick="switchTab('ios')">
+                    🍎 iPhone / iPad (Safari)
+                </button>
+                <button class="tab-btn" id="tabAndroidBtn" onclick="switchTab('android')">
+                    🤖 Android (Chrome)
+                </button>
+                <button class="tab-btn" id="tabWinBtn" onclick="switchTab('windows')">
+                    🪟 Máy tính Windows
+                </button>
+            </div>
+
+            <!-- TAB 1: IOS -->
+            <div class="tab-content active" id="tabIos">
+                <div class="steps-list">
+                    <div class="step-box">
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Mở ứng dụng trên trình duyệt Safari</div>
+                            <div class="step-desc">Mở trình duyệt <strong>Safari</strong> mặc định trên iPhone hoặc iPad của bạn (Lưu ý: iOS chỉ hỗ trợ cài đặt ứng dụng màn hình chính thông qua Safari, không dùng Chrome hay Firefox). Bấm nút màu tím bên dưới để mở ngay giao diện Web App.</div>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">2</div>
+                        <div class="step-text step-content">
+                            <div class="step-title">Nhấn vào biểu tượng Chia sẻ (Share)</div>
+                            <div class="step-desc">Quan sát thanh công cụ ở phía dưới cùng màn hình trình duyệt Safari. Tìm và nhấn vào biểu tượng <strong>Chia sẻ 📤</strong> (hình ô vuông có mũi tên chỉ lên).</div>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Chọn mục "Thêm vào Màn hình chính"</div>
+                            <div class="step-desc">Trong danh sách tùy chọn vừa xuất hiện, cuộn xuống phía dưới và nhấn vào dòng <strong>"Thêm vào Màn hình chính"</strong> (<em>Add to Home Screen</em>) có biểu tượng dấu cộng ➕ trong ô vuông.</div>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Xác nhận "Thêm" để hoàn tất</div>
+                            <div class="step-desc">Kiểm tra lại tên hiển thị <strong>Habit Mastery</strong>, sau đó nhấn nút <strong>"Thêm"</strong> (<em>Add</em>) ở góc trên bên phải màn hình. Biểu tượng ứng dụng sẽ xuất hiện ngay trên màn hình chính của iPhone như một App ứng dụng thực thụ!</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 24px; display: flex; justify-content: center;">
+                    <a href="../auth.html" target="_blank" class="btn-action btn-purple" style="max-width: 420px;">
+                        <span>🔗 Mở Trực Tiếp Web App Trên Safari →</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- TAB 2: ANDROID -->
+            <div class="tab-content" id="tabAndroid">
+                <div class="steps-list">
+                    <div class="step-box">
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Mở ứng dụng trên Google Chrome</div>
+                            <div class="step-desc">Mở trình duyệt <strong>Google Chrome</strong> trên điện thoại Android của bạn (Samsung, Xiaomi, OPPO, Realme, Google Pixel...). Bấm nút bên dưới để truy cập đường dẫn giao diện ứng dụng.</div>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Nhấn vào Menu góc trên bên phải (3 chấm)</div>
+                            <div class="step-desc">Quan sát góc trên bên phải thanh địa chỉ trình duyệt Chrome, nhấn vào biểu tượng <strong>3 dấu chấm đứng (⋮)</strong> để mở danh sách menu tùy chọn.</div>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Chọn mục "Thêm vào màn hình chính"</div>
+                            <div class="step-desc">Trong danh sách menu hiện ra, tìm và nhấn chọn dòng <strong>"Thêm vào màn hình chính"</strong> hoặc <strong>"Cài đặt ứng dụng"</strong> (<em>Install app</em>) có biểu tượng hình điện thoại hoặc mũi tên tải xuống.</div>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Xác nhận "Cài đặt"</div>
+                            <div class="step-desc">Cửa sổ xác nhận nhỏ sẽ hiển thị trên màn hình. Nhấn nút <strong>"Cài đặt"</strong> (<em>Install</em>) hoặc <strong>"Thêm"</strong>. Ứng dụng Habit Mastery sẽ tự động được tạo icon trên màn hình chính và danh sách ứng dụng của điện thoại!</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 24px; display: flex; justify-content: center;">
+                    <a href="../auth.html" target="_blank" class="btn-action btn-purple" style="max-width: 420px;">
+                        <span>🔗 Mở Trực Tiếp Web App Trên Chrome →</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- TAB 3: WINDOWS -->
+            <div class="tab-content" id="tabWindows">
+                <div class="steps-list">
+                    <div class="step-box">
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Tải bộ cài đặt Windows (.exe)</div>
+                            <div class="step-desc">Nhấn vào nút màu xanh <strong>"Tải File Cài Đặt Windows (.exe)"</strong> bên dưới để tải file cài đặt tự động `HabitMastery-Setup-1.0.0.exe` (~82 MB) về máy tính.</div>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Mở file cài đặt vừa tải</div>
+                            <div class="step-desc">Mở thư mục <em>Downloads</em> (hoặc thanh tải xuống ở góc trình duyệt) và nhấp đúp chuột vào file <strong>HabitMastery-Setup-1.0.0.exe</strong> để chạy chương trình cài đặt.</div>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Bỏ qua cảnh báo Windows SmartScreen (Nếu có)</div>
+                            <div class="step-desc">Nếu màn hình hiển thị bảng cảnh báo <em>"Windows protected your PC"</em>:
+                                <ul style="margin-top:6px; color:#D1D5DB; padding-left: 18px;">
+                                    <li>Nhấn vào dòng chữ <strong>"More info"</strong> (Thông tin thêm).</li>
+                                    <li>Nhấn nút <strong>"Run anyway"</strong> (Vẫn chạy) xuất hiện ở góc dưới để tiến hành cài đặt.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Hoàn tất cài đặt và trải nghiệm</div>
+                            <div class="step-desc">Chương trình sẽ tự động cài đặt trong vài giây. Biểu tượng <strong>Habit Mastery</strong> sẽ xuất hiện trên màn hình Desktop và trong Menu Start của Windows. Ứng dụng hỗ trợ gõ tiếng Việt, phím tắt toàn màn hình (F11) và chạy ngầm tiện lợi ở Khay hệ thống (System Tray)!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="smartscreen-box">
+                    <span style="font-size:1.2rem;">💡</span>
+                    <div><strong>Lưu ý nhỏ:</strong> Khi đóng ứng dụng bằng nút <strong>X</strong> trên Windows, ứng dụng sẽ thu nhỏ xuống Khay hệ thống (System Tray góc dưới phải màn hình). Nhấp chuột phải vào icon ở khay hệ thống chọn <em>"Thoát"</em> nếu bạn muốn đóng hoàn toàn.</div>
+                </div>
+
+                <div style="margin-top: 24px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <a href="HabitMastery-Setup-1.0.0.exe" download="HabitMastery-Setup-1.0.0.exe" class="btn-action btn-blue" style="max-width: 340px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Tải File Cài Đặt Windows (.exe)</span>
+                    </a>
+                    <a href="../auth.html" target="_blank" class="btn-action btn-green" style="max-width: 340px;">
+                        <span>🔗 Dùng Trực Tiếp Trên Web Trình Duyệt →</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2026 Habit Mastery — Xây dựng thói quen. Làm chủ cuộc sống.
+    </footer>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            if (tabName === 'ios') {
+                document.getElementById('tabIosBtn').classList.add('active');
+                document.getElementById('tabIos').classList.add('active');
+            } else if (tabName === 'android') {
+                document.getElementById('tabAndroidBtn').classList.add('active');
+                document.getElementById('tabAndroid').classList.add('active');
+            } else if (tabName === 'windows') {
+                document.getElementById('tabWinBtn').classList.add('active');
+                document.getElementById('tabWindows').classList.add('active');
+            }
+        }
+
+        function switchToMobileGuide() {
+            document.getElementById('guideSection').scrollIntoView({ behavior: 'smooth' });
+            switchTab('ios');
+        }
+
+        // ==================== UNIVERSAL MOUSE SPOTLIGHT EFFECT ====================
+        const startSpotlightTargets = '.option-card, .step-box, .btn-action, .tab-btn, .back-btn, .smartscreen-box';
+        document.querySelectorAll(startSpotlightTargets).forEach(el => {
+            const glow = document.createElement('div');
+            glow.className = 'spotlight-glow';
+            el.appendChild(glow);
+
+            let bounds;
+
+            el.addEventListener('mouseenter', () => {
+                bounds = el.getBoundingClientRect();
+                glow.style.opacity = '1';
+            });
+
+            el.addEventListener('mousemove', (e) => {
+                if (!bounds) bounds = el.getBoundingClientRect();
+                const x = e.clientX - bounds.left;
+                const y = e.clientY - bounds.top;
+                glow.style.setProperty('--mouse-x', `${x}px`);
+                glow.style.setProperty('--mouse-y', `${y}px`);
+            });
+
+            el.addEventListener('mouseleave', () => {
+                glow.style.opacity = '0';
+            });
+        });
+    </script>
+</body>
+</html>
