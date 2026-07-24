@@ -13,6 +13,9 @@
 </head>
 <body>
 
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
     <!-- ========== FULL-SCREEN SCROLLABLE WEBSITE ========== -->
     <div class="site-wrapper" id="siteWrapper">
 
@@ -40,8 +43,8 @@
 
             <!-- Hero bottom content -->
             <div class="hero-bottom-content">
-                <p class="hero-subtitle">Xây dựng thói quen. Làm chủ cuộc sống.</p>
-                <a href="start.html" target="_blank" rel="noopener noreferrer" class="hero-cta-btn">Bắt đầu miễn phí →</a>
+                <p class="hero-subtitle" data-i18n="heroSubtitle">Xây dựng thói quen. Làm chủ cuộc sống.</p>
+                <a href="start.html" target="_blank" rel="noopener noreferrer" class="hero-cta-btn" data-i18n="heroCta">Bắt đầu miễn phí →</a>
             </div>
 
             <!-- Floating header -->
@@ -55,11 +58,16 @@
                 </button>
                 <div class="header-menu" id="headerMenu">
                     <nav class="header-nav">
-                        <a href="#featuresSection">Tính năng</a>
-                        <a href="#pricingSection">Bảng giá</a>
-                        <a href="#faqSection">FAQ</a>
+                        <a href="#featuresSection" data-i18n="navFeatures">Tính năng</a>
+                        <a href="#pricingSection" data-i18n="navPricing">Bảng giá</a>
+                        <a href="#faqSection" data-i18n="navFaq">FAQ</a>
                     </nav>
-                    <a href="start.html" target="_blank" rel="noopener noreferrer" class="header-cta">Bắt đầu</a>
+                    <div class="lang-switch">
+                        <button class="lang-btn active" data-lang="vi">VI</button>
+                        <button class="lang-btn" data-lang="zh">中</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <a href="start.html" target="_blank" rel="noopener noreferrer" class="header-cta" data-i18n="btnStart">Bắt đầu</a>
                 </div>
             </header>
 
@@ -79,7 +87,7 @@
             <!-- Scroll indicator -->
             <div class="scroll-indicator">
                 <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-                <span>scroll down</span>
+                <span data-i18n="scrollDown">scroll down</span>
             </div>
 
             <!-- Slide counter -->
@@ -102,16 +110,16 @@
             <div class="section-inner carousel-inner">
                 <!-- Left: Text content -->
                 <div class="carousel-info" id="carouselInfo">
-                    <span class="section-tag">✨ Giao diện premium</span>
-                    <h2 class="carousel-title" id="carouselTitle">Dashboard trực quan</h2>
-                    <p class="carousel-desc" id="carouselDesc">Theo dõi thói quen hàng ngày, nhìn một cái biết ngay tiến trình cả tháng. Dark mode mặc định.</p>
+                    <span class="section-tag" data-i18n="sectionTag">✨ Giao diện premium</span>
+                    <h2 class="carousel-title" id="carouselTitle" data-i18n="carouselTitle">Dashboard trực quan</h2>
+                    <p class="carousel-desc" id="carouselDesc" data-i18n="carouselDesc">Theo dõi thói quen hàng ngày, nhìn một cái biết ngay tiến trình cả tháng. Dark mode mặc định.</p>
                     <div class="carousel-stats">
-                        <div class="stat"><span class="stat-num" data-count="99.9" data-suffix="%">99.9%</span><span class="stat-label">Uptime</span></div>
-                        <div class="stat"><span class="stat-num" data-count="0.8" data-prefix="<" data-suffix="s"><1s</span><span class="stat-label">Tải trang</span></div>
-                        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Thiết bị</span></div>
+                        <div class="stat"><span class="stat-num" data-count="99.9" data-suffix="%">99.9%</span><span class="stat-label" data-i18n="statUptimeLabel">Uptime</span></div>
+                        <div class="stat"><span class="stat-num" data-count="0.8" data-prefix="<" data-suffix="s"><1s</span><span class="stat-label" data-i18n="statPageLoadLabel">Tải trang</span></div>
+                        <div class="stat"><span class="stat-num">∞</span><span class="stat-label" data-i18n="statDevicesLabel">Thiết bị</span></div>
                     </div>
                     <a href="https://habitmastery.web.app/auth.html" target="_blank" class="carousel-explore-btn">
-                        Khám phá
+                        <span data-i18n="carouselExplore">Khám phá</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                 </div>
@@ -177,28 +185,28 @@
         <!-- ===== SECTION 3: FEATURES ===== -->
         <section class="section features-section" id="featuresSection">
             <div class="section-inner">
-                <h2 class="section-title">Tất cả công cụ bạn cần</h2>
+                <h2 class="section-title" data-i18n="featuresTitle">Tất cả công cụ bạn cần</h2>
                 <div class="features-grid">
                     <div class="feature-card" data-reveal>
                         <div class="feature-img-wrap feature-img-large">
                             <img src="real-dashboard.png" alt="Dashboard theo dõi thói quen — ảnh thật">
                         </div>
-                        <h3>Bảng theo dõi trực quan</h3>
-                        <p>Check thói quen hàng ngày, nhìn một cái biết ngay tiến trình cả tháng.</p>
+                        <h3 data-i18n="feat1Title">Bảng theo dõi trực quan</h3>
+                        <p data-i18n="feat1Desc">Check thói quen hàng ngày, nhìn một cái biết ngay tiến trình cả tháng.</p>
                     </div>
                     <div class="feature-card" data-reveal>
                         <div class="feature-img-wrap feature-img-large">
                             <img src="real-bottom-view.png" alt="Leaderboard, biểu đồ và tâm trạng — ảnh thật">
                         </div>
-                        <h3>Streak & Gamification</h3>
-                        <p>Chuỗi ngày liên tiếp, confetti khi hoàn thành 100%, hệ thống động lực.</p>
+                        <h3 data-i18n="feat2Title">Streak & Gamification</h3>
+                        <p data-i18n="feat2Desc">Chuỗi ngày liên tiếp, confetti khi hoàn thành 100%, hệ thống động lực.</p>
                     </div>
                     <div class="feature-card" data-reveal>
                         <div class="feature-img-wrap feature-img-large">
                             <img src="real-edit-modal.png" alt="Sửa thói quen với emoji — ảnh thật">
                         </div>
-                        <h3>Tùy chỉnh dễ dàng</h3>
-                        <p>Thêm emoji, đặt mục tiêu, chỉnh sửa — mọi thứ chỉ vài click.</p>
+                        <h3 data-i18n="feat3Title">Tùy chỉnh dễ dàng</h3>
+                        <p data-i18n="feat3Desc">Thêm emoji, đặt mục tiêu, chỉnh sửa — mọi thứ chỉ vài click.</p>
                     </div>
                 </div>
             </div>
@@ -208,28 +216,28 @@
         <section class="section how-section" id="howSection">
 
             <div class="section-inner">
-                <h2 class="section-title">Đơn giản chỉ 3 bước</h2>
+                <h2 class="section-title" data-i18n="howTitle">Đơn giản chỉ 3 bước</h2>
                 <div class="steps-row">
                     <div class="step-card" data-reveal>
                         <div class="step-num">01</div>
-                        <h3>Tạo thói quen</h3>
-                        <p>Đặt tên, chọn tần suất, thêm emoji. Xong trong 10 giây.</p>
+                        <h3 data-i18n="step1Title">Tạo thói quen</h3>
+                        <p data-i18n="step1Desc">Đặt tên, chọn tần suất, thêm emoji. Xong trong 10 giây.</p>
                     </div>
                     <div class="step-divider">
                         <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10h35m0 0l-7-7m7 7l-7 7" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/></svg>
                     </div>
                     <div class="step-card" data-reveal>
                         <div class="step-num">02</div>
-                        <h3>Check-in hàng ngày</h3>
-                        <p>Một click — done. Streak tự động tăng, confetti bay ra khi đạt 100%.</p>
+                        <h3 data-i18n="step2Title">Check-in hàng ngày</h3>
+                        <p data-i18n="step2Desc">Một click — done. Streak tự động tăng, confetti bay ra khi đạt 100%.</p>
                     </div>
                     <div class="step-divider">
                         <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10h35m0 0l-7-7m7 7l-7 7" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/></svg>
                     </div>
                     <div class="step-card" data-reveal>
                         <div class="step-num">03</div>
-                        <h3>Xem tiến trình</h3>
-                        <p>Heatmap, biểu đồ, streak — thấy rõ sự tiến bộ từng ngày.</p>
+                        <h3 data-i18n="step3Title">Xem tiến trình</h3>
+                        <p data-i18n="step3Desc">Heatmap, biểu đồ, streak — thấy rõ sự tiến bộ từng ngày.</p>
                     </div>
                 </div>
             </div>
@@ -239,47 +247,47 @@
         <section class="section pricing-section" id="pricingSection">
 
             <div class="section-inner">
-                <h2 class="section-title">Đầu tư cho bản thân</h2>
+                <h2 class="section-title" data-i18n="pricingTitle">Đầu tư cho bản thân</h2>
                 <div class="pricing-grid">
                     <div class="price-card" data-reveal>
                         <div class="plan-name">Free</div>
                         <div class="price-amount">0đ</div>
-                        <div class="plan-desc">/ mãi mãi</div>
+                        <div class="plan-desc" data-i18n="planFreeDesc">/ mãi mãi</div>
                         <ul>
-                            <li>✓ Tối đa 3 thói quen</li>
-                            <li>✓ Streak tracking 🔥</li>
-                            <li>✓ Đồng bộ đa thiết bị</li>
-                            <li class="disabled">✗ Heatmap</li>
-                            <li class="disabled">✗ Biểu đồ thống kê</li>
+                            <li data-i18n="planFreeFeat1">✓ Tối đa 3 thói quen</li>
+                            <li data-i18n="planFreeFeat2">✓ Streak tracking 🔥</li>
+                            <li data-i18n="planFreeFeat3">✓ Đồng bộ đa thiết bị</li>
+                            <li class="disabled" data-i18n="planFreeFeat4">✗ Heatmap</li>
+                            <li class="disabled" data-i18n="planFreeFeat5">✗ Biểu đồ thống kê</li>
                         </ul>
-                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price">Bắt đầu miễn phí</a>
+                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price" data-i18n="btnFree">Bắt đầu miễn phí</a>
                     </div>
                     <div class="price-card featured" data-reveal>
-                        <div class="price-badge">🔥 Phổ biến</div>
+                        <div class="price-badge" data-i18n="pricePopular">🔥 Phổ biến</div>
                         <div class="plan-name">Premium</div>
                         <div class="price-amount accent">99K</div>
-                        <div class="plan-desc">/ tháng</div>
+                        <div class="plan-desc" data-i18n="planPremDesc">/ tháng</div>
                         <ul>
-                            <li>✓ Không giới hạn thói quen</li>
-                            <li>✓ Heatmap hoạt động</li>
-                            <li>✓ Ghi chú hàng ngày</li>
-                            <li>✓ Biểu đồ thống kê</li>
-                            <li>✓ Đồng bộ realtime</li>
+                            <li data-i18n="planPremFeat1">✓ Không giới hạn thói quen</li>
+                            <li data-i18n="planPremFeat2">✓ Heatmap hoạt động</li>
+                            <li data-i18n="planPremFeat3">✓ Ghi chú hàng ngày</li>
+                            <li data-i18n="planPremFeat4">✓ Biểu đồ thống kê</li>
+                            <li data-i18n="planPremFeat5">✓ Đồng bộ realtime</li>
                         </ul>
-                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price primary">Nâng cấp ngay</a>
+                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price primary" data-i18n="btnPrem">Nâng cấp ngay</a>
                     </div>
                     <div class="price-card" data-reveal>
-                        <div class="price-badge gold">👑 Tiết kiệm 67%</div>
+                        <div class="price-badge gold" data-i18n="priceGold">👑 Tiết kiệm 67%</div>
                         <div class="plan-name">Yearly</div>
                         <div class="price-amount">399K</div>
-                        <div class="plan-desc">/ năm (~33K/tháng)</div>
+                        <div class="plan-desc" data-i18n="planYearlyDesc">/ năm (~33K/tháng)</div>
                         <ul>
-                            <li>✓ Tất cả tính năng Premium</li>
-                            <li>✓ Tiết kiệm 789.000₫</li>
-                            <li>✓ Ưu tiên hỗ trợ</li>
-                            <li>✓ Tính năng mới sớm nhất</li>
+                            <li data-i18n="planYearlyFeat1">✓ Tất cả tính năng Premium</li>
+                            <li data-i18n="planYearlyFeat2">✓ Tiết kiệm 789.000₫</li>
+                            <li data-i18n="planYearlyFeat3">✓ Ưu tiên hỗ trợ</li>
+                            <li data-i18n="planYearlyFeat4">✓ Tính năng mới sớm nhất</li>
                         </ul>
-                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price">Chọn gói năm</a>
+                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price" data-i18n="btnYearly">Chọn gói năm</a>
                     </div>
                 </div>
             </div>
@@ -289,30 +297,30 @@
         <section class="section testimonials-section" id="testimonialsSection">
 
             <div class="section-inner">
-                <h2 class="section-title">Người dùng nói gì</h2>
+                <h2 class="section-title" data-i18n="testiTitle">Người dùng nói gì</h2>
                 <div class="testimonials-grid">
                     <div class="testimonial-card" data-reveal>
                         <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Dùng được 2 tháng, không bỏ ngày nào. Streak tracking khiến mình không muốn break chuỗi."</p>
+                        <p data-i18n="testi1Text">"Dùng được 2 tháng, không bỏ ngày nào. Streak tracking khiến mình không muốn break chuỗi."</p>
                         <div class="testimonial-author">
                             <div class="author-avatar">T</div>
-                            <div><strong>Tuấn Anh</strong><span>30 ngày streak 🔥</span></div>
+                            <div><strong>Tuấn Anh</strong><span data-i18n="testi1Tag">30 ngày streak 🔥</span></div>
                         </div>
                     </div>
                     <div class="testimonial-card" data-reveal>
                         <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Giao diện đẹp, dark mode dễ chịu. Heatmap nhìn cực motivate luôn."</p>
+                        <p data-i18n="testi2Text">"Giao diện đẹp, dark mode dễ chịu. Heatmap nhìn cực motivate luôn."</p>
                         <div class="testimonial-author">
                             <div class="author-avatar">L</div>
-                            <div><strong>Linh Chi</strong><span>Premium user</span></div>
+                            <div><strong>Linh Chi</strong><span data-i18n="testi2Tag">Premium user</span></div>
                         </div>
                     </div>
                     <div class="testimonial-card" data-reveal>
                         <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Sync giữa điện thoại và laptop mượt. Không cần lo mất data."</p>
+                        <p data-i18n="testi3Text">"Sync giữa điện thoại và laptop mượt. Không cần lo mất data."</p>
                         <div class="testimonial-author">
                             <div class="author-avatar">M</div>
-                            <div><strong>Minh Đức</strong><span>5 habits daily</span></div>
+                            <div><strong>Minh Đức</strong><span data-i18n="testi3Tag">5 habits daily</span></div>
                         </div>
                     </div>
                 </div>
@@ -323,23 +331,23 @@
         <section class="section faq-section" id="faqSection">
 
             <div class="section-inner">
-                <h2 class="section-title">Câu hỏi thường gặp</h2>
+                <h2 class="section-title" data-i18n="faqTitle">Câu hỏi thường gặp</h2>
                 <div class="faq-list">
                     <div class="faq-item">
-                        <div class="faq-question"><span>Dữ liệu có bị mất khi đổi thiết bị không?</span><span class="arrow">▼</span></div>
-                        <div class="faq-answer">Không. Tất cả dữ liệu được lưu trên đám mây. Đăng nhập cùng tài khoản trên thiết bị mới → dữ liệu tự động đồng bộ.</div>
+                        <div class="faq-question"><span data-i18n="faqQ1">Dữ liệu có bị mất khi đổi thiết bị không?</span><span class="arrow">▼</span></div>
+                        <div class="faq-answer" data-i18n="faqA1">Không. Tất cả dữ liệu được lưu trên đám mây. Đăng nhập cùng tài khoản trên thiết bị mới → dữ liệu tự động đồng bộ.</div>
                     </div>
                     <div class="faq-item">
-                        <div class="faq-question"><span>Trial hết hạn, dữ liệu có bị xóa không?</span><span class="arrow">▼</span></div>
-                        <div class="faq-answer">Không. Dữ liệu vẫn giữ nguyên. Bạn chỉ bị giới hạn tính năng. Nâng cấp Premium để mở khóa lại.</div>
+                        <div class="faq-question"><span data-i18n="faqQ2">Trial hết hạn, dữ liệu có bị xóa không?</span><span class="arrow">▼</span></div>
+                        <div class="faq-answer" data-i18n="faqA2">Không. Dữ liệu vẫn giữ nguyên. Bạn chỉ bị giới hạn tính năng. Nâng cấp Premium để mở khóa lại.</div>
                     </div>
                     <div class="faq-item">
-                        <div class="faq-question"><span>Thanh toán như thế nào?</span><span class="arrow">▼</span></div>
-                        <div class="faq-answer">Thanh toán qua QR VietinBank. Hỗ trợ tất cả ngân hàng Việt Nam. Hệ thống tự động kích hoạt trong vài giây.</div>
+                        <div class="faq-question"><span data-i18n="faqQ3">Thanh toán như thế nào?</span><span class="arrow">▼</span></div>
+                        <div class="faq-answer" data-i18n="faqA3">Thanh toán qua QR VietinBank. Hỗ trợ tất cả ngân hàng Việt Nam. Hệ thống tự động kích hoạt trong vài giây.</div>
                     </div>
                     <div class="faq-item">
-                        <div class="faq-question"><span>Có thể dùng trên bao nhiêu thiết bị?</span><span class="arrow">▼</span></div>
-                        <div class="faq-answer">Không giới hạn. Điện thoại, máy tính, tablet — đăng nhập cùng tài khoản là xong.</div>
+                        <div class="faq-question"><span data-i18n="faqQ4">Có thể dùng trên bao nhiêu thiết bị?</span><span class="arrow">▼</span></div>
+                        <div class="faq-answer" data-i18n="faqA4">Không giới hạn. Điện thoại, máy tính, tablet — đăng nhập cùng tài khoản là xong.</div>
                     </div>
                 </div>
             </div>
@@ -351,10 +359,10 @@
             <canvas id="ctaParticles" class="cta-particles"></canvas>
             <div class="cta-glow-orb"></div>
             <div class="section-inner cta-inner">
-                <h2 class="cta-headline">Sẵn sàng thay đổi?</h2>
-                <p class="cta-sub">14 ngày dùng thử Premium hoàn toàn miễn phí. Không cần thẻ tín dụng.</p>
+                <h2 class="cta-headline" data-i18n="ctaHeadline">Sẵn sàng thay đổi?</h2>
+                <p class="cta-sub" data-i18n="ctaSub">14 ngày dùng thử Premium hoàn toàn miễn phí. Không cần thẻ tín dụng.</p>
                 <a href="start.html" target="_blank" rel="noopener noreferrer" class="cta-big-btn" id="ctaBtn">
-                    <span>Bắt đầu ngay</span>
+                    <span data-i18n="ctaBtn">Bắt đầu ngay</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
             </div>
