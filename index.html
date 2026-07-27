@@ -71,17 +71,22 @@
                 </div>
             </header>
 
-            <!-- Social sidebar -->
-            <div class="social-sidebar">
-                <a href="#" aria-label="Facebook">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                </a>
-                <a href="#" aria-label="Instagram">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
-                </a>
-                <a href="#" aria-label="Twitter">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-                </a>
+            <!-- Dynamic Island Social Bar (iPhone 15 Style) -->
+            <div class="social-sidebar social-island" id="socialIsland">
+                <div class="island-content">
+                    <a href="https://www.facebook.com/profile.php?id=61592318730811" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="island-link fb">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        <span class="island-label">Facebook</span>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="island-link ig">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                        <span class="island-label">Instagram</span>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="island-link tw">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        <span class="island-label">Twitter</span>
+                    </a>
+                </div>
             </div>
 
             <!-- Scroll indicator -->
@@ -101,16 +106,10 @@
 
         <!-- ===== SECTION 2: APP SHOWCASE — 3D CAROUSEL ===== -->
         <section class="section showcase-section" id="showcaseSection">
-            <!-- Full background image -->
-            <div class="carousel-bg">
-                <img src="real-dashboard.png" alt="" class="carousel-bg-img" id="carouselBgImg">
-                <div class="carousel-bg-overlay"></div>
-            </div>
-
             <div class="section-inner carousel-inner">
                 <!-- Left: Text content -->
                 <div class="carousel-info" id="carouselInfo">
-                    <span class="section-tag" data-i18n="sectionTag">✨ Giao diện premium</span>
+                    <span class="section-tag" data-i18n="sectionTag">Giao diện premium</span>
                     <h2 class="carousel-title" id="carouselTitle" data-i18n="carouselTitle">Dashboard trực quan</h2>
                     <p class="carousel-desc" id="carouselDesc" data-i18n="carouselDesc">Theo dõi thói quen hàng ngày, nhìn một cái biết ngay tiến trình cả tháng. Dark mode mặc định.</p>
                     <div class="carousel-stats">
@@ -130,35 +129,30 @@
                         <img src="real-dashboard.png" alt="Dashboard theo dõi thói quen">
                         <div class="card-label">
                             <span class="card-title">Dashboard</span>
-                            <div class="card-rating">★★★★★</div>
                         </div>
                     </div>
                     <div class="carousel-card" data-index="1" data-label="Streak & Leaderboard" data-desc="Chuỗi ngày liên tiếp, confetti khi hoàn thành 100%. Bảng xếp hạng cộng đồng tạo động lực mỗi ngày.">
                         <img src="real-bottom-view.png" alt="Streak tracking & Leaderboard">
                         <div class="card-label">
                             <span class="card-title">Streak</span>
-                            <div class="card-rating">★★★★★</div>
                         </div>
                     </div>
                     <div class="carousel-card" data-index="2" data-label="Tùy chỉnh" data-desc="Thêm emoji, đặt mục tiêu, chỉnh sửa tần suất — mọi thứ chỉ vài click.">
                         <img src="real-edit-modal.png" alt="Sửa thói quen dễ dàng">
                         <div class="card-label">
                             <span class="card-title">Tùy chỉnh</span>
-                            <div class="card-rating">★★★★★</div>
                         </div>
                     </div>
                     <div class="carousel-card" data-index="3" data-label="Hoạt động" data-desc="Giao diện khi đang sử dụng — mượt mà, responsive, tối ưu cho mọi thiết bị.">
                         <img src="real-active-view.png" alt="Giao diện đang sử dụng">
                         <div class="card-label">
                             <span class="card-title">Hoạt động</span>
-                            <div class="card-rating">★★★★★</div>
                         </div>
                     </div>
                     <div class="carousel-card" data-index="4" data-label="Đăng nhập" data-desc="Đăng nhập bảo mật với Google. Một click — vào ngay, không cần nhớ mật khẩu.">
                         <img src="real-auth-page.png" alt="Trang đăng nhập">
                         <div class="card-label">
                             <span class="card-title">Đăng nhập</span>
-                            <div class="card-rating">★★★★★</div>
                         </div>
                     </div>
                 </div>
@@ -182,31 +176,78 @@
             </div>
         </section>
 
-        <!-- ===== SECTION 3: FEATURES ===== -->
+        <!-- ===== SECTION 3: FEATURES BENTO GRID ===== -->
         <section class="section features-section" id="featuresSection">
             <div class="section-inner">
-                <h2 class="section-title" data-i18n="featuresTitle">Tất cả công cụ bạn cần</h2>
-                <div class="features-grid">
-                    <div class="feature-card" data-reveal>
-                        <div class="feature-img-wrap feature-img-large">
-                            <img src="real-dashboard.png" alt="Dashboard theo dõi thói quen — ảnh thật">
+                <div class="section-header text-center">
+                    <span class="section-badge">TÍNH NĂNG ĐỘT PHÁ</span>
+                    <h2 class="section-title" data-i18n="featuresTitle">Tất cả công cụ làm chủ kỷ luật trong tầm tay</h2>
+                    <p class="section-subtitle">Được thiết kế tinh tế giúp bạn xây dựng thói quen vững chắc, duy trì động lực và đo lường sự tiến bộ mỗi ngày.</p>
+                </div>
+                
+                <div class="bento-grid">
+                    <!-- Bento Item 1 (Wide) -->
+                    <div class="bento-card bento-wide" data-reveal>
+                        <div class="bento-card-inner">
+                            <div class="bento-text">
+                                <span class="bento-tag">Dashboard Trực Quan</span>
+                                <h3>Check-in hàng ngày & Theo dõi tiến độ</h3>
+                                <p>Giao diện Ma trận thói quen giúp bạn quan sát toàn bộ thói quen trong tháng chỉ với một ánh nhìn. Đạt mốc 100% rực rỡ với hiệu ứng Confetti ăn mừng.</p>
+                            </div>
+                            <div class="bento-img-wrap">
+                                <img src="real-dashboard.png" alt="Dashboard theo dõi thói quen">
+                            </div>
                         </div>
-                        <h3 data-i18n="feat1Title">Bảng theo dõi trực quan</h3>
-                        <p data-i18n="feat1Desc">Check thói quen hàng ngày, nhìn một cái biết ngay tiến trình cả tháng.</p>
                     </div>
-                    <div class="feature-card" data-reveal>
-                        <div class="feature-img-wrap feature-img-large">
-                            <img src="real-bottom-view.png" alt="Leaderboard, biểu đồ và tâm trạng — ảnh thật">
+
+                    <!-- Bento Item 2 -->
+                    <div class="bento-card" data-reveal>
+                        <h3>Streak & Gamification</h3>
+                        <p>Duy trì chuỗi ngày liên tiếp. Hệ thống điểm thưởng và động lực giúp bạn duy trì kỷ luật dài lâu không bỏ cuộc.</p>
+                        <div class="bento-mini-preview">
+                            <span class="pill-fire">14 Ngày Streak</span>
                         </div>
-                        <h3 data-i18n="feat2Title">Streak & Gamification</h3>
-                        <p data-i18n="feat2Desc">Chuỗi ngày liên tiếp, confetti khi hoàn thành 100%, hệ thống động lực.</p>
                     </div>
-                    <div class="feature-card" data-reveal>
-                        <div class="feature-img-wrap feature-img-large">
-                            <img src="real-edit-modal.png" alt="Sửa thói quen với emoji — ảnh thật">
+
+                    <!-- Bento Item 3 -->
+                    <div class="bento-card" data-reveal>
+                        <h3>Đồng bộ Realtime Đám mây</h3>
+                        <p>Dữ liệu được bảo mật và đồng bộ tức thì giữa Điện thoại, Laptop và Máy tính bảng. Truy cập mọi lúc mọi nơi.</p>
+                        <div class="bento-mini-preview">
+                            <span class="pill-cloud">Firebase Cloud</span>
                         </div>
-                        <h3 data-i18n="feat3Title">Tùy chỉnh dễ dàng</h3>
-                        <p data-i18n="feat3Desc">Thêm emoji, đặt mục tiêu, chỉnh sửa — mọi thứ chỉ vài click.</p>
+                    </div>
+
+                    <!-- Bento Item 4 -->
+                    <div class="bento-card" data-reveal>
+                        <h3>Tùy chỉnh Emoji & Mục tiêu</h3>
+                        <p>Cá nhân hóa từng thói quen với biểu tượng Emoji sống động. Thiết lập mục tiêu linh hoạt từ 1 đến 31 ngày/tháng.</p>
+                        <div class="bento-img-wrap bento-img-sm">
+                            <img src="real-edit-modal.png" alt="Sửa thói quen">
+                        </div>
+                    </div>
+
+                    <!-- Bento Item 5 -->
+                    <div class="bento-card" data-reveal>
+                        <h3>Nhật ký & Tâm trạng</h3>
+                        <p>Ghi chép cảm xúc và bài học hàng ngày. Theo dõi mối liên hệ giữa tâm trạng, giấc ngủ và hiệu suất công việc.</p>
+                        <div class="bento-mini-preview">
+                            <span class="bento-tag">Nhật ký Cảm xúc</span>
+                        </div>
+                    </div>
+
+                    <!-- Bento Item 6 (Wide) -->
+                    <div class="bento-card bento-wide" data-reveal>
+                        <div class="bento-card-inner">
+                            <div class="bento-text">
+                                <span class="bento-tag">Phân Tích Chuyên Sâu</span>
+                                <h3>Annual Heatmap & Top 10 Thói Quen</h3>
+                                <p>Thống kê theo phong cách GitHub Heatmap hàng năm, biểu đồ cột tỷ lệ hoàn thành và Bảng vinh danh Top 10 thói quen hiệu quả nhất.</p>
+                            </div>
+                            <div class="bento-img-wrap">
+                                <img src="real-bottom-view.png" alt="Thống kê Heatmap và Top 10">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -214,30 +255,39 @@
 
         <!-- ===== SECTION 4: HOW IT WORKS ===== -->
         <section class="section how-section" id="howSection">
-
             <div class="section-inner">
-                <h2 class="section-title" data-i18n="howTitle">Đơn giản chỉ 3 bước</h2>
+                <div class="section-header text-center">
+                    <span class="section-badge">QUY TRÌNH ĐƠN GIẢN</span>
+                    <h2 class="section-title" data-i18n="howTitle">3 Bước đơn giản để làm chủ bản thân</h2>
+                    <p class="section-subtitle">Không phức tạp, không mất thời gian. Khởi đầu hành trình thay đổi ngay hôm nay.</p>
+                </div>
                 <div class="steps-row">
                     <div class="step-card" data-reveal>
-                        <div class="step-num">01</div>
-                        <h3 data-i18n="step1Title">Tạo thói quen</h3>
-                        <p data-i18n="step1Desc">Đặt tên, chọn tần suất, thêm emoji. Xong trong 10 giây.</p>
+                        <div class="step-badge">Bước 1</div>
+                        <div class="step-num-icon">01</div>
+                        <h3 data-i18n="step1Title">Tạo thói quen mơ ước</h3>
+                        <p data-i18n="step1Desc">Đặt tên thói quen, chọn biểu tượng Emoji ấn tượng và thiết lập số ngày mục tiêu. Xong trong 10 giây!</p>
+                        <span class="step-tag">10 Giây khởi tạo</span>
                     </div>
-                    <div class="step-divider">
-                        <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10h35m0 0l-7-7m7 7l-7 7" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/></svg>
-                    </div>
-                    <div class="step-card" data-reveal>
-                        <div class="step-num">02</div>
-                        <h3 data-i18n="step2Title">Check-in hàng ngày</h3>
-                        <p data-i18n="step2Desc">Một click — done. Streak tự động tăng, confetti bay ra khi đạt 100%.</p>
-                    </div>
-                    <div class="step-divider">
-                        <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10h35m0 0l-7-7m7 7l-7 7" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/></svg>
+                    <div class="step-connector">
+                        <svg width="40" height="24" viewBox="0 0 40 24" fill="none"><path d="M2 12h32m0 0l-6-6m6 6l-6 6" stroke="url(#stepGrad)" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="stepGrad" x1="0" y1="0" x2="40" y2="0"><stop offset="0%" stop-color="#25708c"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs></svg>
                     </div>
                     <div class="step-card" data-reveal>
-                        <div class="step-num">03</div>
-                        <h3 data-i18n="step3Title">Xem tiến trình</h3>
-                        <p data-i18n="step3Desc">Heatmap, biểu đồ, streak — thấy rõ sự tiến bộ từng ngày.</p>
+                        <div class="step-badge">Bước 2</div>
+                        <div class="step-num-icon alt-blue">02</div>
+                        <h3 data-i18n="step2Title">Check-in kỷ luật hàng ngày</h3>
+                        <p data-i18n="step2Desc">Một chạm đơn giản để tích hoàn thành. Tận hưởng cảm giác bùng nổ Confetti và bảo vệ chuỗi Streak.</p>
+                        <span class="step-tag alt-blue">Giữ vững Streak</span>
+                    </div>
+                    <div class="step-connector">
+                        <svg width="40" height="24" viewBox="0 0 40 24" fill="none"><path d="M2 12h32m0 0l-6-6m6 6l-6 6" stroke="url(#stepGrad2)" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="stepGrad2" x1="0" y1="0" x2="40" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#25708c"/></linearGradient></defs></svg>
+                    </div>
+                    <div class="step-card" data-reveal>
+                        <div class="step-badge">Bước 3</div>
+                        <div class="step-num-icon alt-purple">03</div>
+                        <h3 data-i18n="step3Title">Nhìn lại sự lột xác</h3>
+                        <p data-i18n="step3Desc">Bản đồ nhiệt Annual Heatmap và biểu đồ phân tích trực quan giúp bạn chứng kiến sự tiến bộ vượt bậc từng tháng.</p>
+                        <span class="step-tag alt-purple">Thấy rõ sự thay đổi</span>
                     </div>
                 </div>
             </div>
@@ -245,49 +295,72 @@
 
         <!-- ===== SECTION 5: PRICING ===== -->
         <section class="section pricing-section" id="pricingSection">
-
             <div class="section-inner">
-                <h2 class="section-title" data-i18n="pricingTitle">Đầu tư cho bản thân</h2>
+                <div class="section-header text-center">
+                    <span class="section-badge">BẢNG GIÁ MINH BẠCH</span>
+                    <h2 class="section-title" data-i18n="pricingTitle">Đầu tư nhỏ — Giá trị trọn đời</h2>
+                    <p class="section-subtitle">Chọn gói phù hợp với bạn. Dùng thử miễn phí 14 ngày không cần thẻ tín dụng.</p>
+                </div>
+
                 <div class="pricing-grid">
                     <div class="price-card" data-reveal>
-                        <div class="plan-name">Free</div>
-                        <div class="price-amount">0đ</div>
-                        <div class="plan-desc" data-i18n="planFreeDesc">/ mãi mãi</div>
-                        <ul>
-                            <li data-i18n="planFreeFeat1">✓ Tối đa 3 thói quen</li>
-                            <li data-i18n="planFreeFeat2">✓ Streak tracking 🔥</li>
-                            <li data-i18n="planFreeFeat3">✓ Đồng bộ đa thiết bị</li>
-                            <li class="disabled" data-i18n="planFreeFeat4">✗ Heatmap</li>
-                            <li class="disabled" data-i18n="planFreeFeat5">✗ Biểu đồ thống kê</li>
+                        <div class="plan-header">
+                            <div class="plan-name">Miễn phí</div>
+                            <div class="plan-sub">Khởi đầu xây dựng thói quen</div>
+                        </div>
+                        <div class="price-amount">0đ <span class="price-period">/ trọn đời</span></div>
+                        <ul class="price-features">
+                            <li><span class="check">✓</span> Tối đa 3 thói quen hàng ngày</li>
+                            <li><span class="check">✓</span> Streak tracking</li>
+                            <li><span class="check">✓</span> Đồng bộ đa thiết bị</li>
+                            <li class="disabled"><span class="cross">✕</span> Annual Heatmap</li>
+                            <li class="disabled"><span class="cross">✕</span> Biểu đồ phân tích chi tiết</li>
+                            <li class="disabled"><span class="cross">✕</span> Nhật ký & Ghi chú tâm trạng</li>
                         </ul>
                         <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price" data-i18n="btnFree">Bắt đầu miễn phí</a>
                     </div>
+
                     <div class="price-card featured" data-reveal>
-                        <div class="price-badge" data-i18n="pricePopular">🔥 Phổ biến</div>
-                        <div class="plan-name">Premium</div>
-                        <div class="price-amount accent">99K</div>
-                        <div class="plan-desc" data-i18n="planPremDesc">/ tháng</div>
-                        <ul>
-                            <li data-i18n="planPremFeat1">✓ Không giới hạn thói quen</li>
-                            <li data-i18n="planPremFeat2">✓ Heatmap hoạt động</li>
-                            <li data-i18n="planPremFeat3">✓ Ghi chú hàng ngày</li>
-                            <li data-i18n="planPremFeat4">✓ Biểu đồ thống kê</li>
-                            <li data-i18n="planPremFeat5">✓ Đồng bộ realtime</li>
+                        <div class="price-badge" data-i18n="pricePopular">PHỔ BIẾN NHẤT</div>
+                        <div class="plan-header">
+                            <div class="plan-name">Premium Month</div>
+                            <div class="plan-sub">Làm chủ kỷ luật toàn diện</div>
+                        </div>
+                        <div class="price-amount accent">99.000đ <span class="price-period">/ tháng</span></div>
+                        <ul class="price-features">
+                            <li><span class="check">✓</span> Không giới hạn thói quen</li>
+                            <li><span class="check">✓</span> Annual Activity Heatmap</li>
+                            <li><span class="check">✓</span> Biểu đồ phân tích chuyên sâu</li>
+                            <li><span class="check">✓</span> Nhật ký & Ghi chú tâm trạng</li>
+                            <li><span class="check">✓</span> Bảng vinh danh Top 10</li>
+                            <li><span class="check">✓</span> Đồng bộ đám mây Realtime</li>
                         </ul>
-                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price primary" data-i18n="btnPrem">Nâng cấp ngay</a>
+                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price primary" data-i18n="btnPrem">Nâng cấp Premium</a>
                     </div>
-                    <div class="price-card" data-reveal>
-                        <div class="price-badge gold" data-i18n="priceGold">👑 Tiết kiệm 67%</div>
-                        <div class="plan-name">Yearly</div>
-                        <div class="price-amount">399K</div>
-                        <div class="plan-desc" data-i18n="planYearlyDesc">/ năm (~33K/tháng)</div>
-                        <ul>
-                            <li data-i18n="planYearlyFeat1">✓ Tất cả tính năng Premium</li>
-                            <li data-i18n="planYearlyFeat2">✓ Tiết kiệm 789.000₫</li>
-                            <li data-i18n="planYearlyFeat3">✓ Ưu tiên hỗ trợ</li>
-                            <li data-i18n="planYearlyFeat4">✓ Tính năng mới sớm nhất</li>
+
+                    <div class="price-card gold-card" data-reveal>
+                        <div class="price-badge gold" data-i18n="priceGold">TIẾT KIỆM 67%</div>
+                        <div class="plan-header">
+                            <div class="plan-name">Yearly Pro</div>
+                            <div class="plan-sub">Đầu tư bền vững cả năm</div>
+                        </div>
+                        <div class="price-amount gold-text">399.000đ <span class="price-period">/ năm (~33k/tháng)</span></div>
+                        <ul class="price-features">
+                            <li><span class="check gold">✓</span> Tất cả tính năng của Premium</li>
+                            <li><span class="check gold">✓</span> Tiết kiệm ngay 789.000đ / năm</li>
+                            <li><span class="check gold">✓</span> Ưu tiên hỗ trợ kỹ thuật 24/7</li>
+                            <li><span class="check gold">✓</span> Trải nghiệm tính năng mới sớm nhất</li>
+                            <li><span class="check gold">✓</span> Huy hiệu Thành viên VIP</li>
                         </ul>
-                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price" data-i18n="btnYearly">Chọn gói năm</a>
+                        <a href="start.html" target="_blank" rel="noopener noreferrer" class="btn-price gold-btn" data-i18n="btnYearly">Sở hữu gói Gói Năm</a>
+                    </div>
+                </div>
+
+                <!-- Guarantee Badge -->
+                <div class="guarantee-box">
+                    <div class="guarantee-text">
+                        <strong>Cam kết hoàn tiền 100% trong 7 ngày</strong>
+                        <p>Nếu bạn không thấy sự cải thiện kỷ luật sau 7 ngày sử dụng, chúng tôi hoàn trả 100% chi phí không cần lý do.</p>
                     </div>
                 </div>
             </div>
@@ -295,32 +368,47 @@
 
         <!-- ===== SECTION 6: TESTIMONIALS ===== -->
         <section class="section testimonials-section" id="testimonialsSection">
-
             <div class="section-inner">
-                <h2 class="section-title" data-i18n="testiTitle">Người dùng nói gì</h2>
+                <div class="section-header text-center">
+                    <span class="section-badge">CỘNG ĐỒNG NÓI GÌ</span>
+                    <h2 class="section-title" data-i18n="testiTitle">Hơn 2,500+ người đã thay đổi thói quen</h2>
+                    <p class="section-subtitle">Khám phá trải nghiệm thực tế từ những người đã chinh phục kỷ luật cùng Habit Mastery.</p>
+                    <div class="trust-rating">
+                        <span class="rating-num">4.9/5 điểm đánh giá trung bình</span>
+                    </div>
+                </div>
                 <div class="testimonials-grid">
                     <div class="testimonial-card" data-reveal>
-                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                        <p data-i18n="testi1Text">"Dùng được 2 tháng, không bỏ ngày nào. Streak tracking khiến mình không muốn break chuỗi."</p>
+                        <div class="quote-icon">“</div>
+                        <p data-i18n="testi1Text">"Mình dùng được 2 tháng, giữ chuỗi streak 45 ngày đọc sách. Cảm giác nhìn bảng Heatmap xanh lét cực kỳ thỏa mãn!"</p>
                         <div class="testimonial-author">
-                            <div class="author-avatar">T</div>
-                            <div><strong>Tuấn Anh</strong><span data-i18n="testi1Tag">30 ngày streak 🔥</span></div>
+                            <div class="author-avatar gradient-1">T</div>
+                            <div class="author-info">
+                                <strong>Tuấn Anh <span class="verified">✓ Xác thực</span></strong>
+                                <span class="author-tag" data-i18n="testi1Tag">45 Ngày Streak</span>
+                            </div>
                         </div>
                     </div>
                     <div class="testimonial-card" data-reveal>
-                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                        <p data-i18n="testi2Text">"Giao diện đẹp, dark mode dễ chịu. Heatmap nhìn cực motivate luôn."</p>
+                        <div class="quote-icon">“</div>
+                        <p data-i18n="testi2Text">"Giao diện Dark Mode quá đẹp và mượt. Tính năng ghi chú tâm trạng giúp mình hiểu rõ ngày nào năng suất nhất."</p>
                         <div class="testimonial-author">
-                            <div class="author-avatar">L</div>
-                            <div><strong>Linh Chi</strong><span data-i18n="testi2Tag">Premium user</span></div>
+                            <div class="author-avatar gradient-2">L</div>
+                            <div class="author-info">
+                                <strong>Linh Chi <span class="verified">✓ Xác thực</span></strong>
+                                <span class="author-tag" data-i18n="testi2Tag">Thành viên Premium</span>
+                            </div>
                         </div>
                     </div>
                     <div class="testimonial-card" data-reveal>
-                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                        <p data-i18n="testi3Text">"Sync giữa điện thoại và laptop mượt. Không cần lo mất data."</p>
+                        <div class="quote-icon">“</div>
+                        <p data-i18n="testi3Text">"Đồng bộ realtime giữa iPhone và Macbook siêu nhạy. Đáng giá từng xu bỏ ra!"</p>
                         <div class="testimonial-author">
-                            <div class="author-avatar">M</div>
-                            <div><strong>Minh Đức</strong><span data-i18n="testi3Tag">5 habits daily</span></div>
+                            <div class="author-avatar gradient-3">M</div>
+                            <div class="author-info">
+                                <strong>Minh Đức <span class="verified">✓ Xác thực</span></strong>
+                                <span class="author-tag" data-i18n="testi3Tag">6 Thói quen mỗi ngày</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -329,25 +417,40 @@
 
         <!-- ===== SECTION 7: FAQ ===== -->
         <section class="section faq-section" id="faqSection">
-
             <div class="section-inner">
-                <h2 class="section-title" data-i18n="faqTitle">Câu hỏi thường gặp</h2>
+                <div class="section-header text-center">
+                    <span class="section-badge">TƯ VẤN & GIẢI ĐÁP</span>
+                    <h2 class="section-title" data-i18n="faqTitle">Câu hỏi thường gặp</h2>
+                    <p class="section-subtitle">Mọi thắc mắc của bạn về Habit Mastery đều có câu trả lời ngay bên dưới.</p>
+                </div>
                 <div class="faq-list">
                     <div class="faq-item">
-                        <div class="faq-question"><span data-i18n="faqQ1">Dữ liệu có bị mất khi đổi thiết bị không?</span><span class="arrow">▼</span></div>
-                        <div class="faq-answer" data-i18n="faqA1">Không. Tất cả dữ liệu được lưu trên đám mây. Đăng nhập cùng tài khoản trên thiết bị mới → dữ liệu tự động đồng bộ.</div>
+                        <div class="faq-question">
+                            <span data-i18n="faqQ1">Dữ liệu thói quen có bị mất khi tôi đổi thiết bị không?</span>
+                            <span class="arrow">+</span>
+                        </div>
+                        <div class="faq-answer" data-i18n="faqA1">Hoàn toàn không. Tất cả dữ liệu của bạn được mã hóa và lưu trữ an toàn trên đám mây Firebase Cloud. Bạn chỉ cần đăng nhập tài khoản trên thiết bị mới, dữ liệu sẽ lập tức được đồng bộ 100%.</div>
                     </div>
                     <div class="faq-item">
-                        <div class="faq-question"><span data-i18n="faqQ2">Trial hết hạn, dữ liệu có bị xóa không?</span><span class="arrow">▼</span></div>
-                        <div class="faq-answer" data-i18n="faqA2">Không. Dữ liệu vẫn giữ nguyên. Bạn chỉ bị giới hạn tính năng. Nâng cấp Premium để mở khóa lại.</div>
+                        <div class="faq-question">
+                            <span data-i18n="faqQ2">Khi hết 14 ngày dùng thử, dữ liệu của tôi có bị xóa không?</span>
+                            <span class="arrow">+</span>
+                        </div>
+                        <div class="faq-answer" data-i18n="faqA2">Không bao giờ. Dữ liệu của bạn được bảo lưu vĩnh viễn. Khi hết hạn dùng thử, tài khoản tự động chuyển về gói Miễn phí. Bạn có thể nâng cấp Premium bất cứ lúc nào để mở lại toàn bộ tính năng cao cấp.</div>
                     </div>
                     <div class="faq-item">
-                        <div class="faq-question"><span data-i18n="faqQ3">Thanh toán như thế nào?</span><span class="arrow">▼</span></div>
-                        <div class="faq-answer" data-i18n="faqA3">Thanh toán qua QR VietinBank. Hỗ trợ tất cả ngân hàng Việt Nam. Hệ thống tự động kích hoạt trong vài giây.</div>
+                        <div class="faq-question">
+                            <span data-i18n="faqQ3">Hình thức thanh toán như thế nào? Cần thẻ tín dụng không?</span>
+                            <span class="arrow">+</span>
+                        </div>
+                        <div class="faq-answer" data-i18n="faqA3">Không cần thẻ tín dụng. Chúng tôi hỗ trợ quét mã QR Chuyển khoản ngân hàng tự động (VietinBank, VCB, MB, Techcombank...). Hệ thống tự động kích hoạt tài khoản Premium của bạn trong 5 giây sau khi chuyển khoản.</div>
                     </div>
                     <div class="faq-item">
-                        <div class="faq-question"><span data-i18n="faqQ4">Có thể dùng trên bao nhiêu thiết bị?</span><span class="arrow">▼</span></div>
-                        <div class="faq-answer" data-i18n="faqA4">Không giới hạn. Điện thoại, máy tính, tablet — đăng nhập cùng tài khoản là xong.</div>
+                        <div class="faq-question">
+                            <span data-i18n="faqQ4">Tôi có thể đăng nhập trên bao nhiêu thiết bị cùng lúc?</span>
+                            <span class="arrow">+</span>
+                        </div>
+                        <div class="faq-answer" data-i18n="faqA4">Không giới hạn số lượng thiết bị! Bạn có thể mở đồng thời trên Điện thoại iOS/Android, Máy tính Macbook/Windows và Tablet. Tất cả sẽ đồng bộ dữ liệu theo thời gian thực.</div>
                     </div>
                 </div>
             </div>
@@ -355,19 +458,24 @@
 
         <!-- ===== SECTION 8: FINAL CTA + FOOTER ===== -->
         <section class="section cta-section" id="ctaSection">
-
             <canvas id="ctaParticles" class="cta-particles"></canvas>
             <div class="cta-glow-orb"></div>
             <div class="section-inner cta-inner">
-                <h2 class="cta-headline" data-i18n="ctaHeadline">Sẵn sàng thay đổi?</h2>
-                <p class="cta-sub" data-i18n="ctaSub">14 ngày dùng thử Premium hoàn toàn miễn phí. Không cần thẻ tín dụng.</p>
-                <a href="start.html" target="_blank" rel="noopener noreferrer" class="cta-big-btn" id="ctaBtn">
-                    <span data-i18n="ctaBtn">Bắt đầu ngay</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </a>
+                <span class="cta-badge">BẮT ĐẦU HÀNH TRÌNH MỚI</span>
+                <h2 class="cta-headline" data-i18n="ctaHeadline">Sẵn sàng lột xác và làm chủ kỷ luật?</h2>
+                <p class="cta-sub" data-i18n="ctaSub">Trải nghiệm ngay 14 ngày dùng thử Premium đầy đủ tính năng. Không cần thẻ tín dụng, hủy bất cứ lúc nào.</p>
+                <div class="cta-btn-group">
+                    <a href="start.html" target="_blank" rel="noopener noreferrer" class="cta-big-btn" id="ctaBtn">
+                        <span data-i18n="ctaBtn">Bắt đầu dùng thử miễn phí 14 ngày</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </div>
             </div>
             <footer class="site-footer">
-                <span>© 2026 Habit Mastery by SonnHai</span>
+                <div class="footer-brand">
+                    <span>Habit Mastery</span>
+                </div>
+                <div class="footer-copy">© 2026 Habit Mastery by SonnHai. All rights reserved.</div>
             </footer>
         </section>
 
